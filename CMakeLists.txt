@@ -6,20 +6,8 @@ project(lsof)
 set(LSOF_DIALECT ${CMAKE_CURRENT_SOURCE_DIR}/lsof/dialects/darwin/libproc)
 set(LSOF_VERSION "4.91")
 
-file(WRITE ${CMAKE_CURRENT_BINARY_DIR}/version.h
-"#define LSOF_VERSION \"${LSOF_VERSION}\"
-#define LSOF_URL \"ftp://lsof.itap.purdue.edu/pub/tools/unix/lsof/\"
-#define LSOF_CINFO \"libproc-based\"
-#define LSOF_CCDATE \"\"
-#define LSOF_HOST \"\"
-#define LSOF_LOGNAME \"\"
-#define LSOF_USER \"\"
-#define LSOF_CC \"cc\"
-#define LSOF_CCV \"\"
-#define LSOF_CCFLAGS \"\"
-#define LSOF_LDFLAGS \"\"
-#define LSOF_SYSINFO \"\"
-")
+# configure_file() rewrites version.h only when its content changes, so running cmake again does not rebuild lsof
+configure_file(${CMAKE_CURRENT_SOURCE_DIR}/version.h.in ${CMAKE_CURRENT_BINARY_DIR}/version.h @ONLY)
 
 add_definitions(
 	-DDARWINV=2000
